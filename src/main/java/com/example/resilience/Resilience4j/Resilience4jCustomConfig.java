@@ -1,6 +1,7 @@
 package com.example.resilience.Resilience4j;
 
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import io.github.resilience4j.retry.Retry;
 import io.github.resilience4j.retry.RetryConfig;
@@ -8,6 +9,7 @@ import io.github.resilience4j.timelimiter.TimeLimiter;
 import io.github.resilience4j.timelimiter.TimeLimiterConfig;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 
 import java.time.Duration;
 
@@ -23,36 +25,59 @@ public class Resilience4jCustomConfig {
         return TimeLimiter.of(config);
     }
 
-//    @Bean
-//    public CircuitBreakerRegistry circuitBreakerRegistry() {
-//        return CircuitBreakerRegistry.of(
-//                CircuitBreakerConfig.custom()
-//                        .failureRateThreshold(50) // Fail if 50% of calls fail
-//                        .waitDurationInOpenState(Duration.ofSeconds(10)) // Wait 10 seconds before retrying
-//                        .slidingWindowSize(5) // Use a sliding window of 10 calls
-//                        .slidingWindowType(CircuitBreakerConfig.SlidingWindowType.COUNT_BASED) // Count-based window
-//                        .build());
-//    }
+    @Bean
+    @Primary
+    public CircuitBreaker podCircuitBreaker() {
+        CircuitBreakerConfig config = CircuitBreakerConfig.custom()
+                .failureRateThreshold(50) // Fail if 50% of calls fail
+                .waitDurationInOpenState(Duration.ofSeconds(10)) // Wait 10 seconds before retrying
+                .slidingWindowSize(5) // Use a sliding window of 10 calls
+                .slidingWindowType(CircuitBreakerConfig.SlidingWindowType.COUNT_BASED) // Count-based window
+                .build();
+        return CircuitBreaker.of("podCircuitBreaker",config);
+    }
 
     @Bean
-    public Retry customRetry() {
-        return Retry.of("customRetry", RetryConfig.custom()
+    public CircuitBreaker samanehCircuitBreaker() {
+        CircuitBreakerConfig config = CircuitBreakerConfig.custom()
+                .failureRateThreshold(70) // Fail if 70% of calls fail
+                .waitDurationInOpenState(Duration.ofSeconds(10)) // Wait 10 seconds before retrying
+                .slidingWindowSize(5) // Use a sliding window of 10 calls
+                .slidingWindowType(CircuitBreakerConfig.SlidingWindowType.COUNT_BASED) // Count-based window
+                .build();
+        return CircuitBreaker.of("samanehCircuitBreaker",config);
+    }
+
+    @Bean
+    @Primary
+    public Retry podRetry() {
+        return Retry.of("podRetry", RetryConfig.custom()
                 .maxAttempts(4) // Retry up to 5 times
                 .waitDuration(Duration.ofSeconds(2)) // 2-second wait between retries
-                .retryExceptions(RuntimeException.class) // Retry on RuntimeException
+                .retryExceptions(Exception.class) // Retry on RuntimeException
+                .failAfterMaxAttempts(true) // Fail after all retries
+                .build());
+    }
+
+    @Bean
+    public Retry samanehRetry() {
+        return Retry.of("samanehRetry", RetryConfig.custom()
+                .maxAttempts(2)
+                .waitDuration(Duration.ofSeconds(2)) // 2-second wait between retries
+                .retryExceptions(Exception.class) // Retry on RuntimeException
                 .failAfterMaxAttempts(true) // Fail after all retries
                 .build());
     }
 
     // this test case use default config for create circuitBreaker in CircuitBreakerService.class
-    @Bean
-    public CircuitBreakerRegistry circuitBreakerRegistry() {
-        return CircuitBreakerRegistry.ofDefaults();
-    }
-
-    @Bean
-    public CircuitBreaker sampleCircuitBreaker(CircuitBreakerRegistry registry) {
-        return registry.circuitBreaker("sampleCircuitBreaker");
-    }
+//    @Bean
+//    public CircuitBreakerRegistry circuitBreakerRegistry() {
+//        return CircuitBreakerRegistry.ofDefaults();
+//    }
+//
+//    @Bean
+//    public CircuitBreaker sampleCircuitBreaker(CircuitBreakerRegistry registry) {
+//        return registry.circuitBreaker("sampleCircuitBreaker");
+//    }
 
 }

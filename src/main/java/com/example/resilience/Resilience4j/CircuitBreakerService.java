@@ -16,16 +16,17 @@ public class CircuitBreakerService {
     private final CircuitBreaker circuitBreaker;
     private final Retry retry;
 
-    public CircuitBreakerService(CircuitBreaker sampleCircuitBreaker,Retry retry) {
+    public CircuitBreakerService(CircuitBreaker sampleCircuitBreaker, Retry retry) {
         this.circuitBreaker = sampleCircuitBreaker;
         this.retry = retry;
     }
 
     private final RestTemplate restTemplate = new RestTemplate();
-    private final String SAMPLE_API = "https://postman-echo.com/salam/get?foo=bar";
+    private final String SAMPLE_API = "https://postman-echo.com/get?foo=bar";
+    private final String FAKE_API =   "https://postman-test.ir/get?foo=bar";
 
-    public String callSamplePostmanAPI() {
-        Supplier<String> primarySupplier = CircuitBreaker.decorateSupplier(circuitBreaker, this::callPrimaryApi);
+    public String callSamplePostmanAPI(String address) {
+        Supplier<String> primarySupplier = CircuitBreaker.decorateSupplier(circuitBreaker, () -> callPrimaryApi(address));
 
         Supplier<String> fallbackSupplier = CircuitBreaker.decorateSupplier(circuitBreaker, this::callFallbackApi);
 
@@ -39,10 +40,10 @@ public class CircuitBreakerService {
         }
     }
 
-    public String circuitBreakerAndRetry() {
+    public String circuitBreakerAndRetry(String address) {
 
         Supplier<String> primarySupplier = CircuitBreaker.decorateSupplier(circuitBreaker,
-              Retry.decorateSupplier(retry, this::callWithRetry));
+                Retry.decorateSupplier(retry, () -> callWithRetry(address)));
 
         Supplier<String> fallbackSupplier = CircuitBreaker.decorateSupplier(circuitBreaker, this::callFallbackApi);
 
@@ -56,16 +57,18 @@ public class CircuitBreakerService {
         }
     }
 
-    public String callPrimaryApi() {
-        ResponseEntity<SampleDTO> responseEntity = restTemplate.getForEntity(SAMPLE_API, SampleDTO.class);
+    public String callPrimaryApi(String address) {
+        String url = (address.isEmpty()) ? SAMPLE_API : FAKE_API;
+        ResponseEntity<SampleDTO> responseEntity = restTemplate.getForEntity(url, SampleDTO.class);
         SampleDTO activity = responseEntity.getBody();
         System.out.println("Sample received: " + activity.getArgs());
         return activity.getArgs().get("foo");
     }
 
-    public String callWithRetry() {
+    public String callWithRetry(String address) {
         System.out.println("call with retry started");
-        ResponseEntity<SampleDTO> responseEntity = restTemplate.getForEntity(SAMPLE_API, SampleDTO.class);
+        String url = (address.isEmpty()) ? SAMPLE_API : FAKE_API;
+        ResponseEntity<SampleDTO> responseEntity = restTemplate.getForEntity(url, SampleDTO.class);
         SampleDTO activity = responseEntity.getBody();
         System.out.println("Sample received: " + activity.getArgs());
         return activity.getArgs().get("foo");

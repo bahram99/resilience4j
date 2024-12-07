@@ -1,6 +1,7 @@
 package com.example.resilience.Resilience4j;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -9,7 +10,11 @@ import java.util.Map;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 public class SampleDTO {
+    private String name;
+    private String lastname;
+
     private Map<String, String> args;
 
     public Map<String, String> getArgs() {
