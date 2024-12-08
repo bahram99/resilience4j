@@ -1,0 +1,224 @@
+{
+	"info": {
+		"_postman_id": "719c5b2f-2748-4c42-8cae-249c94a51adf",
+		"name": "resilience4j",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "13150664"
+	},
+	"item": [
+		{
+			"name": "pod",
+			"item": [
+				{
+					"name": "circuitBreaker",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8090/pod/circuitBreaker?username=test",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8090",
+							"path": [
+								"pod",
+								"circuitBreaker"
+							],
+							"query": [
+								{
+									"key": "username",
+									"value": "test"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "retry",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8090/pod/retry",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8090",
+							"path": [
+								"pod",
+								"retry"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "timelimiter",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8090/pod/timelimiter",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8090",
+							"path": [
+								"pod",
+								"timelimiter"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "circuitBreakerAndRetry",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8090/pod/circuitBreakerAndRetry?username=dassad",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8090",
+							"path": [
+								"pod",
+								"circuitBreakerAndRetry"
+							],
+							"query": [
+								{
+									"key": "username",
+									"value": "dassad"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "samaneh",
+			"item": [
+				{
+					"name": "circuitBreaker",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8090/samaneh/circuitBreaker?transactionId=",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8090",
+							"path": [
+								"samaneh",
+								"circuitBreaker"
+							],
+							"query": [
+								{
+									"key": "transactionId",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "retry",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8090/samaneh/retry",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8090",
+							"path": [
+								"samaneh",
+								"retry"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "timelimiter",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8090/samaneh/timelimiter",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8090",
+							"path": [
+								"samaneh",
+								"timelimiter"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "circuitBreakerAndRetry",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8090/samaneh/circuitBreakerAndRetry?transactionId=",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8090",
+							"path": [
+								"samaneh",
+								"circuitBreakerAndRetry"
+							],
+							"query": [
+								{
+									"key": "transactionId",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
