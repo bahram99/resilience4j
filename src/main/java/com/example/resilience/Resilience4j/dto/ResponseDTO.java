@@ -1,4 +1,4 @@
-package com.example.resilience.Resilience4j;
+package com.example.resilience.Resilience4j.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -11,7 +11,7 @@ import java.util.Map;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class SampleDTO {
+public class ResponseDTO {
     private String name;
     private String lastname;
 

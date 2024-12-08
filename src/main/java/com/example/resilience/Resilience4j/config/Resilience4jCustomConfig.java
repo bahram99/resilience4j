@@ -1,4 +1,4 @@
-package com.example.resilience.Resilience4j;
+package com.example.resilience.Resilience4j.config;
 
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
@@ -19,7 +19,7 @@ public class Resilience4jCustomConfig {
     @Bean
     public TimeLimiter customTimeLimiter() {
         TimeLimiterConfig config = TimeLimiterConfig.custom()
-                .timeoutDuration(Duration.ofSeconds(2)) // Set timeout to 2 seconds
+                .timeoutDuration(Duration.ofSeconds(4)) // Set timeout to 2 seconds
                 .cancelRunningFuture(true) // Cancel the future if timeout occurs
                 .build();
         return TimeLimiter.of(config);
@@ -40,7 +40,7 @@ public class Resilience4jCustomConfig {
     @Bean
     public CircuitBreaker samanehCircuitBreaker() {
         CircuitBreakerConfig config = CircuitBreakerConfig.custom()
-                .failureRateThreshold(70) // Fail if 70% of calls fail
+                .failureRateThreshold(50) // Fail if 70% of calls fail
                 .waitDurationInOpenState(Duration.ofSeconds(10)) // Wait 10 seconds before retrying
                 .slidingWindowSize(5) // Use a sliding window of 10 calls
                 .slidingWindowType(CircuitBreakerConfig.SlidingWindowType.COUNT_BASED) // Count-based window
