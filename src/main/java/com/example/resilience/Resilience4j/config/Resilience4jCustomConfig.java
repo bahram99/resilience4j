@@ -3,6 +3,8 @@ package com.example.resilience.Resilience4j.config;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
+import io.github.resilience4j.ratelimiter.RateLimiter;
+import io.github.resilience4j.ratelimiter.RateLimiterConfig;
 import io.github.resilience4j.retry.Retry;
 import io.github.resilience4j.retry.RetryConfig;
 import io.github.resilience4j.timelimiter.TimeLimiter;
@@ -17,7 +19,18 @@ import java.time.Duration;
 public class Resilience4jCustomConfig {
 
     @Bean
+    public RateLimiter customRateLimiter() {
+        RateLimiterConfig config = RateLimiterConfig.custom()
+                .limitForPeriod(4) // Maximum 100 requests
+                .limitRefreshPeriod(Duration.ofMinutes(1)) // Per minute
+                .timeoutDuration(Duration.ofMillis(0)) // No wait for tokens
+                .build();
+        return RateLimiter.of("customRateLimiter", config);
+    }
+
+    @Bean
     public TimeLimiter customTimeLimiter() {
+
         TimeLimiterConfig config = TimeLimiterConfig.custom()
                 .timeoutDuration(Duration.ofSeconds(4)) // Set timeout to 2 seconds
                 .cancelRunningFuture(true) // Cancel the future if timeout occurs

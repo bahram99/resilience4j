@@ -23,4 +23,12 @@ public class SuniarExceptionAdvice extends ResponseEntityExceptionHandler {
     public ResponseEntity handleTimeoutException() {
         return new ResponseEntity("درخواست شما از ۴ ثانیه بیشتر زمان برد ",HttpStatus.BAD_REQUEST);
     }
+
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<String> handleRuntimeException(RuntimeException ex) {
+        if (ex.getMessage().contains("Rate limit exceeded")) {
+            return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(ex.getMessage());
+        }
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ex.getMessage());
+    }
 }
